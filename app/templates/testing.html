@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose a Testing Tool</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        body {
+            background: #f7f7f7;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #222;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #222;
+        }
+        .btn {
+            background: linear-gradient(90deg, #ff8a00 0%, #e52e71 100%);
+            border: none;
+            color: #fff;
+            padding: 15px 40px;
+            margin: 15px 10px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, #e52e71 0%, #ff8a00 100%);
+            transform: scale(1.05);
+        }
+        .tool-icons {
+            width: 32px;
+            height: 32px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .top-right {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-right">
+        <button class="btn" style="padding:8px 24px; font-size:1rem;" onclick="window.location.href='/'">Back</button>
+    </div>
+    <div class="container">
+        <h1>Choose a Testing Tool</h1>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px;">
+            {% for tool in tools %}
+                <button class="btn" onclick="window.location.href='?tool={{ tool }}'">
+                    {% if tool == 'Selenium' %}<img class="tool-icons" src="https://www.selenium.dev/images/selenium_logo_square_green.png" alt="Selenium">{% endif %}
+                    {% if tool == 'Testsigma' %}<img class="tool-icons" src="https://app.testsigma.com/assets/images/logo.svg" alt="Testsigma">{% endif %}
+                    {% if tool == 'LambdaTest' %}<img class="tool-icons" src="https://www.lambdatest.com/resources/images/logos/logo.svg" alt="LambdaTest">{% endif %}
+                    {% if tool == 'Apache JMeter' %}<img class="tool-icons" src="https://jmeter.apache.org/images/logo.svg" alt="Apache JMeter">{% endif %}
+                    {% if tool == 'TestComplete' %}<img class="tool-icons" src="https://smartbear.com/SmartBear/media/images/products/testcomplete/testcomplete-logo.svg" alt="TestComplete">{% endif %}
+                    {% if tool == 'Cypress' %}<img class="tool-icons" src="https://www.cypress.io/icons/icon-96x96.png" alt="Cypress">{% endif %}
+                    {% if tool == 'Tosca' %}<img class="tool-icons" src="https://www.tricentis.com/wp-content/uploads/2022/11/tosca-logo.svg" alt="Tosca">{% endif %}
+                    {% if tool == 'Playwright' %}<img class="tool-icons" src="https://playwright.dev/img/playwright-logo.svg" alt="Playwright">{% endif %}
+                    {{ tool }}
+                </button>
+            {% endfor %}
+        </div>
+        {% if selected %}
+            <div style="margin-top:30px; font-size:1.2rem; color:#e52e71;">You selected: <b>{{ selected }}</b></div>
+        {% endif %}
+    </div>
+</body>
+</html>

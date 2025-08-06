@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose a Language</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        body {
+            background: #f7f7f7;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #222;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #222;
+        }
+        .btn {
+            background: linear-gradient(90deg, #ff8a00 0%, #e52e71 100%);
+            border: none;
+            color: #fff;
+            padding: 15px 40px;
+            margin: 15px 10px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, #e52e71 0%, #ff8a00 100%);
+            transform: scale(1.05);
+        }
+        .lang-icons {
+            font-size: 1.7em;
+            vertical-align: middle;
+        }
+        .top-right {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-right">
+        <button class="btn" style="padding:8px 24px; font-size:1rem;" onclick="window.location.href='/'">Back</button>
+    </div>
+    <div class="container">
+        <h1>Choose a Language</h1>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px;">
+            {% for lang in languages %}
+                <button class="btn" onclick="window.location.href='?lang={{ lang }}'">
+                    {% if lang == 'Python' %}<i class="devicon-python-plain lang-icons" style="color:#3776AB;"></i>{% endif %}
+                    {% if lang == 'Java' %}<i class="devicon-java-plain lang-icons" style="color:#f7971e;"></i>{% endif %}
+                    {% if lang == 'JavaScript' %}<i class="devicon-javascript-plain lang-icons" style="color:#f7df1e;"></i>{% endif %}
+                    {% if lang == 'C++' %}<i class="devicon-cplusplus-plain lang-icons" style="color:#00599C;"></i>{% endif %}
+                    {% if lang == 'C#' %}<i class="devicon-csharp-plain lang-icons" style="color:#239120;"></i>{% endif %}
+                    {% if lang == 'C' %}<i class="devicon-c-plain lang-icons" style="color:#A8B9CC;"></i>{% endif %}
+                    {% if lang == 'SQL' %}<i class="devicon-mysql-plain lang-icons" style="color:#4479A1;"></i>{% endif %}
+                    {% if lang == 'PHP' %}<i class="devicon-php-plain lang-icons" style="color:#777BB4;"></i>{% endif %}
+                    {% if lang == 'Ruby' %}<i class="devicon-ruby-plain lang-icons" style="color:#CC342D;"></i>{% endif %}
+                    {% if lang == 'Go' %}<i class="devicon-go-plain lang-icons" style="color:#00ADD8;"></i>{% endif %}
+                    {% if lang == 'R' %}<i class="devicon-r-plain lang-icons" style="color:#276DC3;"></i>{% endif %}
+                    {{ lang }}
+                </button>
+            {% endfor %}
+        </div>
+        {% if selected %}
+            <div style="margin-top:30px; font-size:1.2rem; color:#e52e71;">You selected: <b>{{ selected }}</b></div>
+        {% endif %}
+    </div>
+</body>
+</html>

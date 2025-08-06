@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Topics</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        body {
+            background: #f7f7f7;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #222;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+            text-align: center;
+            min-width: 350px;
+        }
+        h1 {
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #222;
+        }
+        .topic-list {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .topic-link {
+            font-size: 1.1rem;
+            color: #e52e71;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .topic-link:hover {
+            color: #ff8a00;
+            text-decoration: underline;
+        }
+        .btn {
+            background: linear-gradient(90deg, #ff8a00 0%, #e52e71 100%);
+            border: none;
+            color: #fff;
+            padding: 12px 32px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, #e52e71 0%, #ff8a00 100%);
+            transform: scale(1.05);
+        }
+        .top-right {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-right">
+        <button class="btn" style="padding:8px 24px; font-size:1rem;" onclick="window.location.href='/programming/'">Back</button>
+    </div>
+    <div class="container">
+        <h1>Python Important Topics</h1>
+        <div class="topic-list">
+            <a class="topic-link" href="https://docs.python.org/3/tutorial/introduction.html" target="_blank">Python Basics</a>
+            <a class="topic-link" href="https://docs.python.org/3/tutorial/controlflow.html" target="_blank">Control Flow</a>
+            <a class="topic-link" href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank">Data Structures</a>
+            <a class="topic-link" href="https://docs.python.org/3/tutorial/modules.html" target="_blank">Modules & Packages</a>
+            <a class="topic-link" href="https://docs.python.org/3/tutorial/classes.html" target="_blank">OOP in Python</a>
+            <a class="topic-link" href="https://docs.python.org/3/tutorial/errors.html" target="_blank">Exception Handling</a>
+            <a class="topic-link" href="https://docs.python.org/3/library/functions.html" target="_blank">Built-in Functions</a>
+            <a class="topic-link" href="https://docs.python.org/3/tutorial/stdlib.html" target="_blank">Standard Library</a>
+            <a class="topic-link" href="https://realpython.com/python-lambda/" target="_blank">Lambdas & Functional Programming</a>
+            <a class="topic-link" href="https://realpython.com/python-decorators/" target="_blank">Decorators</a>
+        </div>
+        <button class="btn" onclick="window.location.href='{% url 'python_exam' %}'">Exam</button>
+    </div>
+</body>
+</html>

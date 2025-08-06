@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Exam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        body {
+            background: #f7f7f7;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #222;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+            text-align: center;
+            min-width: 350px;
+            max-width: 700px;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #222;
+        }
+        .question {
+            margin: 20px 0 10px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: left;
+        }
+        .options {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .code-panel {
+            background: #f4f4f4;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            font-family: 'Fira Mono', 'Consolas', monospace;
+            font-size: 1rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+        .btn {
+            background: linear-gradient(90deg, #ff8a00 0%, #e52e71 100%);
+            border: none;
+            color: #fff;
+            padding: 12px 32px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, #e52e71 0%, #ff8a00 100%);
+            transform: scale(1.05);
+        }
+        .score {
+            font-size: 1.3rem;
+            color: #e52e71;
+            margin: 20px 0;
+        }
+        .timer {
+            font-size: 1.2rem;
+            color: #ff8a00;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .top-right {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+        }
+    </style>
+    <script>
+        let timer = 15 * 60; // 15 minutes in seconds
+        let interval;
+        function startTimer() {
+            interval = setInterval(function() {
+                if (timer <= 0) {
+                    clearInterval(interval);
+                    document.getElementById('exam-form').submit();
+                }
+                let min = Math.floor(timer / 60);
+                let sec = timer % 60;
+                document.getElementById('timer').innerText = `Time Left: ${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+                timer--;
+            }, 1000);
+        }
+        window.onload = startTimer;
+    </script>
+</head>
+<body>
+    <div class="top-right">
+        <button class="btn" style="padding:8px 24px; font-size:1rem;" onclick="window.location.href='/python-topics/'">Back</button>
+    </div>
+    <div class="container">
+        <h1>Python Exam</h1>
+        <div class="timer" id="timer">Time Left: 15:00</div>
+        <form id="exam-form" method="post">
+            {% csrf_token %}
+            <!-- 1-10: MCQs -->
+            <div class="question">1. What is the output of print(2 ** 3)?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q1" value="6" required> 6</label>
+                <label class="option-label"><input type="radio" name="q1" value="8"> 8</label>
+                <label class="option-label"><input type="radio" name="q1" value="9"> 9</label>
+                <label class="option-label"><input type="radio" name="q1" value="5"> 5</label>
+            </div>
+            <div class="question">2. Which of these is a valid variable name in Python?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q2" value="2var" required> 2var</label>
+                <label class="option-label"><input type="radio" name="q2" value="var_2"> var_2</label>
+                <label class="option-label"><input type="radio" name="q2" value="var-2"> var-2</label>
+                <label class="option-label"><input type="radio" name="q2" value="var 2"> var 2</label>
+            </div>
+            <div class="question">3. What is the type of the result of: 3 / 2 in Python 3?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q3" value="int" required> int</label>
+                <label class="option-label"><input type="radio" name="q3" value="float"> float</label>
+                <label class="option-label"><input type="radio" name="q3" value="str"> str</label>
+                <label class="option-label"><input type="radio" name="q3" value="bool"> bool</label>
+            </div>
+            <div class="question">4. What does the 'pass' statement do?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q4" value="Exits loop" required> Exits loop</label>
+                <label class="option-label"><input type="radio" name="q4" value="Does nothing"> Does nothing</label>
+                <label class="option-label"><input type="radio" name="q4" value="Raises error"> Raises error</label>
+                <label class="option-label"><input type="radio" name="q4" value="Skips function"> Skips function</label>
+            </div>
+            <div class="question">5. Which keyword is used to handle exceptions?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q5" value="try" required> try</label>
+                <label class="option-label"><input type="radio" name="q5" value="except"> except</label>
+                <label class="option-label"><input type="radio" name="q5" value="catch"> catch</label>
+                <label class="option-label"><input type="radio" name="q5" value="handle"> handle</label>
+            </div>
+            <div class="question">6. What is the output of print(len([1,2,3]))?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q6" value="2" required> 2</label>
+                <label class="option-label"><input type="radio" name="q6" value="3"> 3</label>
+                <label class="option-label"><input type="radio" name="q6" value="1"> 1</label>
+                <label class="option-label"><input type="radio" name="q6" value="0"> 0</label>
+            </div>
+            <div class="question">7. Which of these is a mutable type?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q7" value="tuple" required> tuple</label>
+                <label class="option-label"><input type="radio" name="q7" value="list"> list</label>
+                <label class="option-label"><input type="radio" name="q7" value="str"> str</label>
+                <label class="option-label"><input type="radio" name="q7" value="int"> int</label>
+            </div>
+            <div class="question">8. What is the output of print('a' + 'b')?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q8" value="ab" required> ab</label>
+                <label class="option-label"><input type="radio" name="q8" value="a b"> a b</label>
+                <label class="option-label"><input type="radio" name="q8" value="a"> a</label>
+                <label class="option-label"><input type="radio" name="q8" value="b"> b</label>
+            </div>
+            <div class="question">9. Which of these is not a Python keyword?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q9" value="lambda" required> lambda</label>
+                <label class="option-label"><input type="radio" name="q9" value="yield"> yield</label>
+                <label class="option-label"><input type="radio" name="q9" value="print"> print</label>
+                <label class="option-label"><input type="radio" name="q9" value="with"> with</label>
+            </div>
+            <div class="question">10. What is the output of print(type(10))?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q10" value="<class 'int'>" required> &lt;class 'int'&gt;</label>
+                <label class="option-label"><input type="radio" name="q10" value="int"> int</label>
+                <label class="option-label"><input type="radio" name="q10" value="str"> str</label>
+                <label class="option-label"><input type="radio" name="q10" value="float"> float</label>
+            </div>
+            <!-- 11-20: Coding/Short answer -->
+            <div class="question">11. Write a function to return the factorial of a number.</div>
+            <textarea name="code1" placeholder="def factorial(n):\n    # your code here" required></textarea>
+            <div class="question">12. Write a function to check if a string is a palindrome.</div>
+            <textarea name="code2" placeholder="def is_palindrome(s):\n    # your code here" required></textarea>
+            <div class="question">13. Write a function to reverse a list.</div>
+            <textarea name="code13" placeholder="def reverse_list(lst):\n    # your code here" required></textarea>
+            <div class="question">14. Write a function to find the maximum in a list.</div>
+            <textarea name="code14" placeholder="def find_max(lst):\n    # your code here" required></textarea>
+            <div class="question">15. Write a function to count vowels in a string.</div>
+            <textarea name="code15" placeholder="def count_vowels(s):\n    # your code here" required></textarea>
+            <div class="question">16. Write a function to merge two dictionaries.</div>
+            <textarea name="code16" placeholder="def merge_dicts(d1, d2):\n    # your code here" required></textarea>
+            <div class="question">17. Write a function to check if a number is prime.</div>
+            <textarea name="code17" placeholder="def is_prime(n):\n    # your code here" required></textarea>
+            <div class="question">18. Write a function to get unique elements from a list.</div>
+            <textarea name="code18" placeholder="def unique_elements(lst):\n    # your code here" required></textarea>
+            <div class="question">19. Write a function to flatten a nested list.</div>
+            <textarea name="code19" placeholder="def flatten(lst):\n    # your code here" required></textarea>
+            <div class="question">20. Write a function to calculate the nth Fibonacci number.</div>
+            <textarea name="code20" placeholder="def fibonacci(n):\n    # your code here" required></textarea>
+            <!-- 21-30: Technical/Short answer -->
+            <div class="question">21. Explain the difference between a list and a tuple in Python.</div>
+            <textarea name="tech21" placeholder="Your answer here..." required></textarea>
+            <div class="question">22. What is a decorator in Python and how is it used?</div>
+            <textarea name="tech22" placeholder="Your answer here..." required></textarea>
+            <div class="question">23. What is the purpose of the 'self' keyword in Python classes?</div>
+            <textarea name="tech23" placeholder="Your answer here..." required></textarea>
+            <div class="question">24. Explain the concept of list comprehensions with an example.</div>
+            <textarea name="tech24" placeholder="Your answer here..." required></textarea>
+            <div class="question">25. What is the difference between '==' and 'is' in Python?</div>
+            <textarea name="tech25" placeholder="Your answer here..." required></textarea>
+            <div class="question">26. How does exception handling work in Python?</div>
+            <textarea name="tech26" placeholder="Your answer here..." required></textarea>
+            <div class="question">27. What are lambda functions? Give an example.</div>
+            <textarea name="tech27" placeholder="Your answer here..." required></textarea>
+            <div class="question">28. What is the use of the 'with' statement in Python?</div>
+            <textarea name="tech28" placeholder="Your answer here..." required></textarea>
+            <div class="question">29. How do you create a virtual environment in Python?</div>
+            <textarea name="tech29" placeholder="Your answer here..." required></textarea>
+            <div class="question">30. What is PEP8 and why is it important?</div>
+            <textarea name="tech30" placeholder="Your answer here..." required></textarea>
+            <!-- ...repeat for up to 30 questions as needed... -->
+            <button class="btn" type="submit">Submit Exam</button>
+        </form>
+        {% if score is defined %}
+            <div class="score">Your Score: {{ score }}/30</div>
+        {% endif %}
+    </div>
+</body>
+</html>
